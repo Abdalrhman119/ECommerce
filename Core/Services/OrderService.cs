@@ -7,7 +7,6 @@ using Domain.Models.Orders;
 using Domain.Models.Products;
 using Services.Specifications;
 using Microsoft.Extensions.Options;
-using Services.Specifications;
 using ServicesAbstraction;
 using Shared.DTO.Orders;
 using System;
@@ -56,7 +55,10 @@ namespace Services
 
             var SubTotal = items.Sum(i => i.Price * i.Quantity);
 
-            var Order = new Order(email, items, Address, SubTotal, method, basket.PaymentIntentId);
+            var Order = new Order(email, items, Address, SubTotal, method, basket.PaymentIntentId)
+            {
+                Name = $"Order_{Guid.NewGuid().ToString().Substring(0, 8)}" // تعيين اسم مميز لكل أوردر
+            };
             //Order.DeliveryMethodId = method.Id;///////////
             orderRepo.Add(Order);
             await _unitOfWork.SaveChanges(); 
@@ -94,6 +96,7 @@ namespace Services
         {
             return new OrderItem()
             {
+                Name = originalProduct.Name, 
                 ProductName = originalProduct.Name,
                 PictureUrl = originalProduct.PictureUrl,
                 Price = originalProduct.Price,
@@ -101,5 +104,6 @@ namespace Services
                 ProductId = originalProduct.Id
             };
         }
+
     }
 }

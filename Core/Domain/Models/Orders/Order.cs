@@ -30,6 +30,7 @@ namespace Domain.Models.Orders
             PaymentIntentId = paymentIntentId;
         }
 
+        public string Name { get; set; }
         public string BuyerEmail { get; set; }
 
         public List<OrderItem> Items { get; set; } = [];

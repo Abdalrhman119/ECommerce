@@ -1,4 +1,5 @@
 ﻿using Domain.Models;
+using Domain.Models.Orders;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +23,5 @@ namespace Domain.Contracts
         Task<TEntity?> GetByIdAsync(ISpecifications<TEntity> specifications);
 
         Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity> specifications);
-
     }
 }
